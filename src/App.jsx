@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
+import BootScreen from "./components/BootScreen";
 import Effects from "./components/Effects";
 import Navbar from "./components/Navbar";
 import CommandPalette from "./components/CommandPalette";
@@ -31,6 +32,25 @@ function App() {
     return localStorage.getItem("portfolio-theme") || "dark";
   });
 
+  // Terminal-style loading screen, shown once per visit (skipped for reduced motion)
+  const [booting, setBooting] = useState(() => {
+    try {
+      if (sessionStorage.getItem("boot-seen")) return false;
+    } catch {
+      // storage unavailable: just show it
+    }
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+
+  function finishBoot() {
+    try {
+      sessionStorage.setItem("boot-seen", "1");
+    } catch {
+      // ignore
+    }
+    setBooting(false);
+  }
+
   function toggleTheme() {
     const newTheme = theme === "dark" ? "light" : "dark";
 
@@ -40,6 +60,7 @@ function App() {
 
   // Scroll-reveal animation
   useEffect(() => {
+    if (booting) return;
     const targets = document.querySelectorAll(REVEAL_SELECTOR);
 
     const observer = new IntersectionObserver(
@@ -67,10 +88,14 @@ function App() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [booting]);
 
   return (
     <div className={`app ${theme}`}>
+      {booting && <BootScreen onDone={finishBoot} />}
+
+      {!booting && (
+      <>
       <Effects />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <CommandPalette theme={theme} toggleTheme={toggleTheme} />
@@ -99,6 +124,8 @@ function App() {
         </div>
         <p>© 2026 Tiaan Botes. Built with React.</p>
       </footer>
+      </>
+      )}
     </div>
   );
 }

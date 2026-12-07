@@ -31,7 +31,10 @@
     </style>
     <script>
       try {
-        if (localStorage.getItem("portfolio-theme") === "light") {
+        if (
+          localStorage.getItem("portfolio-theme") === "light" &&
+          sessionStorage.getItem("boot-seen")
+        ) {
           document.documentElement.style.background = "#f8fafc";
         }
       } catch (e) {}

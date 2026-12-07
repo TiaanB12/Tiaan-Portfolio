@@ -10,20 +10,21 @@ import {
   FaServer,
 } from "react-icons/fa";
 
+// Ordered with C# / .NET first
 const skills = [
-  { name: "HTML5", category: "Frontend", icon: FaHtml5, color: "#e34f26" },
-  { name: "CSS3", category: "Frontend", icon: FaCss3Alt, color: "#1d8fe1" },
-  { name: "JavaScript", category: "Frontend", icon: FaJs, color: "#f7df1e" },
-  { name: "TypeScript", category: "Frontend", icon: Braces, color: "#3b82f6" },
-  { name: "React", category: "Frontend", icon: FaReact, color: "#61dafb" },
   { name: "C#", category: "Backend", icon: Hash, color: "#a179dc" },
   { name: "ASP.NET Core", category: "Backend", icon: Server, color: "#7c5cff" },
-  { name: "REST APIs", category: "Backend", icon: Globe, color: "#38bdf8" },
   { name: "SQL Server", category: "Database", icon: FaServer, color: "#e04a4a" },
   { name: "SQL", category: "Database", icon: FaDatabase, color: "#f29111" },
+  { name: "REST APIs", category: "Backend", icon: Globe, color: "#38bdf8" },
+  { name: "Visual Studio", category: "Tools", icon: Monitor, color: "#9b6cf0" },
+  { name: "React", category: "Frontend", icon: FaReact, color: "#61dafb" },
+  { name: "TypeScript", category: "Frontend", icon: Braces, color: "#3b82f6" },
+  { name: "JavaScript", category: "Frontend", icon: FaJs, color: "#f7df1e" },
+  { name: "HTML5", category: "Frontend", icon: FaHtml5, color: "#e34f26" },
+  { name: "CSS3", category: "Frontend", icon: FaCss3Alt, color: "#1d8fe1" },
   { name: "Git", category: "Tools", icon: FaGitAlt, color: "#f05032" },
   { name: "GitHub", category: "Tools", icon: FaGithub, color: "#8b949e" },
-  { name: "Visual Studio", category: "Tools", icon: Monitor, color: "#9b6cf0" },
   { name: "VS Code", category: "Tools", icon: Code, color: "#3b9cff" },
 ];
 
@@ -38,8 +39,8 @@ function Skills() {
         <h2>My <span>Skills</span></h2>
 
         <p className="skills-intro">
-          Technologies and tools I have worked with during
-          my software development journey.
+          Led by C# and .NET, backed by the database and front-end
+          skills to build complete applications.
         </p>
 
         <div className="skills-grid">

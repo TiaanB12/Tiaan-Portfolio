@@ -20,7 +20,7 @@ const ACADEMIC = {
   status: "Third year completed",
   nqf: "NQF Level 6",
   nqfNote: "360-credit Diploma",
-  expectedCompletion: "April 2027", // check this still matches your plan
+  expectedCompletion: "April 2027", // shown as "Expected graduation": check the date
   record: null, // set to null to hide the button
 };
 
@@ -147,7 +147,7 @@ function Certificates() {
                 <Code size={16} /> Goal: {ACADEMIC.goal}
               </span>
               <span className="status-meta">
-                <CalendarDays size={16} /> Expected completion:{" "}
+                <CalendarDays size={16} /> Expected graduation:{" "}
                 {ACADEMIC.expectedCompletion}
               </span>
             </div>

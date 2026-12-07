@@ -24,10 +24,10 @@ const FEATURED = [
   {
     name: "GradPulse",
     description:
-      "Postgraduate administration system for the Faculty of Engineering, the Built Environment and Technology at Nelson Mandela University. Tracks students from application to graduation, with security enforced in both the API and SQL Server.",
+      "Team project: a postgraduate administration system for the Faculty of Engineering, the Built Environment and Technology at Nelson Mandela University. Tracks students from application to graduation, with security enforced in both the API and SQL Server (Row-Level Security).",
     languages: ["C#", "TypeScript", "SQL"],
     url: null, // put "https://github.com/TiaanB12/GradPulse" here once it is public
-    note: "Source code available on request",
+    note: "Team project · private repository",
   },
 ];
 

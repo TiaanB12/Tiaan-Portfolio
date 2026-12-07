@@ -6,9 +6,9 @@ import ParticleBackground from "./ParticleBackground";
 import CodeCard from "./CodeCard";
 
 const ROLES = [
-  "Junior Web Developer",
-  "Software Development Student",
-  "React Developer",
+  "Junior C# / .NET Developer",
+  "ASP.NET Core & SQL Server",
+  "Full-Stack with React",
 ];
 
 function useTypewriter(words, typeSpeed = 80, deleteSpeed = 45, pause = 1600) {
@@ -62,8 +62,9 @@ function Hero() {
           </h2>
 
           <p className="hero-description" style={{ "--i": 3 }}>
-            I'm a Software Development student passionate about
-            building modern websites and useful applications.
+            Diploma in IT student at Nelson Mandela University with a
+            distinction in C#. I build full-stack applications with C#,
+            ASP.NET Core and SQL Server, with React on the front end.
           </p>
 
           <div className="hero-buttons" style={{ "--i": 4 }}>

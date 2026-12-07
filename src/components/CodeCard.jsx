@@ -7,14 +7,14 @@ import { useEffect, useState } from "react";
 const CODE = [
   [["kw", "const "], ["var", "developer"], ["p", " = {"]],
   [["p", "  "], ["key", "name"], ["p", ": "], ["str", '"Tiaan Botes"'], ["p", ","]],
-  [["p", "  "], ["key", "goal"], ["p", ": "], ["str", '"Software Developer"'], ["p", ","]],
+  [["p", "  "], ["key", "goal"], ["p", ": "], ["str", '"C# / .NET Developer"'], ["p", ","]],
   [["p", "  "], ["key", "education"], ["p", ": "], ["str", '"Diploma in IT, NMU"'], ["p", ","]],
   [
     ["p", "  "], ["key", "stack"], ["p", ": ["],
-    ["str", '"React"'], ["p", ", "], ["str", '"C#"'], ["p", ", "],
-    ["str", '"SQL Server"'], ["p", "],"],
+    ["str", '"C#"'], ["p", ", "], ["str", '".NET"'], ["p", ", "],
+    ["str", '"SQL"'], ["p", ", "], ["str", '"React"'], ["p", "],"],
   ],
-  [["p", "  "], ["key", "lookingFor"], ["p", ": "], ["str", '"Junior developer role"'], ["p", ","]],
+  [["p", "  "], ["key", "lookingFor"], ["p", ": "], ["str", '"Junior C# / .NET role"'], ["p", ","]],
   [["p", "};"]],
   [["var", "developer"], ["p", "."], ["fn", "sayHello"], ["p", "();"]],
 ];

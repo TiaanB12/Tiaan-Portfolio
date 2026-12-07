@@ -6,15 +6,22 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Eye,
   Globe,
   Hash,
   Layers,
   Monitor,
+  Play,
   ShieldCheck,
   X,
 } from "lucide-react";
-import { FaGithub, FaReact, FaServer } from "react-icons/fa";
+import { FaCss3Alt, FaGithub, FaHtml5, FaJs, FaReact, FaServer } from "react-icons/fa";
+import RlsDemo from "./RlsDemo";
+import BookingDemo from "./BookingDemo";
+
+// Interactive demos shown in the "demo" tab of a project popup
+const DEMOS = { rls: RlsDemo, booking: BookingDemo };
 
 // ------------------------------------------------------------
 // EDIT YOUR PROJECTS HERE. Add another object to add a project.
@@ -24,10 +31,11 @@ const projects = [
     id: "gradpulse",
     number: "PROJECT 01",
     title: "GradPulse",
+    kind: "TEAM PROJECT",
     summary:
-      "A postgraduate administration system for the Faculty of Engineering, the Built Environment and Technology at Nelson Mandela University, tracking students from application to graduation with role-based access.",
+      "A team-built postgraduate administration system for the Faculty of Engineering, the Built Environment and Technology at Nelson Mandela University, tracking students from application to graduation with role-based access.",
     overview:
-      "GradPulse replaces the spreadsheets, email threads and paper forms used to manage postgraduates, following each student from application through supervision, proposal, ethics and examination to graduation. Every role gets a view scoped to what it may legitimately see. The project is in active development: the database and core API are in place and the web client is being built out phase by phase.",
+      "GradPulse was built by a team of students, and every member worked across the system, from designing the database to the APIs and the React front end. It replaces the spreadsheets, email threads and paper forms used to manage postgraduates, following each student from application through supervision, proposal, ethics and examination to graduation. Every role gets a view scoped to what it may legitimately see, with access enforced in both the API and SQL Server using Row-Level Security. The project is in active development.",
     features: [
       "Tracks the full postgraduate lifecycle, from application to graduation",
       "Role-based views, so each user sees only what they are allowed to",
@@ -46,12 +54,54 @@ const projects = [
       { name: "REST API", icon: Globe },
       { name: "Row-Level Security", icon: ShieldCheck },
     ],
-    github: "https://github.com/TiaanB12/GradPulse",
+    playground: "rls",
+    playgroundLabel: "Security demo",
+    github: null, // private team repository, so no link is shown
+    privateNote: "Team project · private repository",
     demo: null, // put a live link here later, e.g. "https://gradpulse.vercel.app"
+    // Add real screenshots here (no real student data!), e.g. "/projects/gradpulse-1.png".
+    // While this list is empty the popup opens on the security demo instead.
+    screenshots: [],
+  },
+  {
+    id: "silverfox",
+    number: "PROJECT 02",
+    title: "The Silver Fox Pub & Grill",
+    kind: "PERSONAL PROJECT · IN DEVELOPMENT",
+    summary:
+      "A website for The Silver Fox Pub & Grill in Nelson Mandela Bay, with a menu, table booking on an interactive floor plan, ordering for collection and a staff dashboard.",
+    overview:
+      "A website for The Silver Fox Pub & Grill that I am building on my own. Guests can browse the menu, see opening hours with a live open/closed indicator, book a table on a floor plan and order food for collection. When a booking or order comes in, it appears on the staff dashboard, where staff confirm bookings and move orders from new to ready. The site talks to a REST API that I wrote in C# with ASP.NET Core 8, Entity Framework Core and SQL Server, including staff login with hashed passwords. Online payment is still in development, so guests currently pay when they collect. The walkthrough videos were recorded with sample data.",
+    features: [
+      "Menu, daily specials and opening hours with a live open/closed indicator",
+      "Table booking on an interactive floor plan with outside, non-smoking, bar and VIP zones",
+      "Basket and ordering for collection, with a WhatsApp fallback",
+      "New bookings and orders arrive on the staff dashboard, where staff confirm bookings and move orders from new to ready",
+      "Staff dashboard with login to manage bookings, orders, menu, specials and staff accounts",
+      "Light and dark mode",
+      "Connected to a REST API and database",
+    ],
+    roadmap: [
+      "Online payment at checkout. Still in development: for now guests pay when they collect.",
+    ],
+    tags: [
+      { name: "C# / ASP.NET Core 8", icon: Hash },
+      { name: "SQL Server", icon: FaServer },
+      { name: "REST API", icon: Globe },
+      { name: "HTML5", icon: FaHtml5 },
+      { name: "CSS3", icon: FaCss3Alt },
+      { name: "JavaScript", icon: FaJs },
+    ],
+    playground: "booking",
+    playgroundLabel: "Booking demo",
+    github: "https://github.com/TiaanB12/silverfox-v2",
+    demo: null,
     screenshots: [
-      "/projects/gradpulse-1.png",
-      "/projects/gradpulse-2.png",
-      "/projects/gradpulse-3.png",
+      "/projects/silverfox-demo.mp4",
+      "/projects/silverfox-staff.mp4",
+      "/projects/silverfox-1.jpg",
+      "/projects/silverfox-2.jpg",
+      "/projects/silverfox-3.jpg",
     ],
   },
 ];
@@ -69,12 +119,30 @@ function Shot({ src, alt }) {
     );
   }
 
+  if (src.endsWith(".mp4")) {
+    return (
+      <video
+        src={src}
+        controls
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={alt}
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
   return <img src={src} alt={alt} onError={() => setFailed(true)} />;
 }
 
 function ProjectModal({ project, onClose }) {
   const [current, setCurrent] = useState(0);
+  const Demo = DEMOS[project.playground];
   const total = project.screenshots.length;
+  const [view, setView] = useState(Demo && total === 0 ? "demo" : "overview");
 
   const next = () => setCurrent((c) => (c + 1) % total);
   const prev = () => setCurrent((c) => (c - 1 + total) % total);
@@ -116,6 +184,7 @@ function ProjectModal({ project, onClose }) {
         </button>
 
         {/* Screenshot gallery */}
+        {view === "overview" && total > 0 && (
         <div className="gallery">
           <div className="gallery-main">
             <Shot
@@ -159,11 +228,42 @@ function ProjectModal({ project, onClose }) {
             </>
           )}
         </div>
+        )}
 
         {/* Details */}
         <div className="modal-body">
-          <p className="project-number">{project.number}</p>
+          <p className="project-number">
+            {project.number}{project.kind ? ` · ${project.kind}` : ""}
+          </p>
           <h3>{project.title}</h3>
+
+          {Demo && (
+            <div className="modal-tabs" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={view === "overview"}
+                className={view === "overview" ? "modal-tab active" : "modal-tab"}
+                onClick={() => setView("overview")}
+              >
+                Overview
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={view === "demo"}
+                className={view === "demo" ? "modal-tab active" : "modal-tab"}
+                onClick={() => setView("demo")}
+              >
+                <Play size={14} /> {project.playgroundLabel}
+              </button>
+            </div>
+          )}
+
+          {view === "demo" && Demo ? (
+            <Demo />
+          ) : (
+            <>
           <p className="modal-overview">{project.overview}</p>
 
           <h4>Key features</h4>
@@ -175,6 +275,19 @@ function ProjectModal({ project, onClose }) {
             ))}
           </ul>
 
+          {project.roadmap && (
+            <>
+              <h4>In development</h4>
+              <ul className="feature-list roadmap-list">
+                {project.roadmap.map((item) => (
+                  <li key={item}>
+                    <Clock size={16} /> {item}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
           <h4>Built with</h4>
           <div className="project-tags">
             {project.tags.map(({ name, icon: Icon }) => (
@@ -183,16 +296,24 @@ function ProjectModal({ project, onClose }) {
               </span>
             ))}
           </div>
+            </>
+          )}
 
           <div className="modal-actions">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-primary"
-            >
-              <FaGithub /> View on GitHub
-            </a>
+            {project.github ? (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary"
+              >
+                <FaGithub /> View on GitHub
+              </a>
+            ) : (
+              project.privateNote && (
+                <span className="card-hint">{project.privateNote}</span>
+              )
+            )}
 
             {project.demo && (
               <a
@@ -246,7 +367,9 @@ function Projects() {
               }}
             >
 
-              <div className="project-number">{project.number}</div>
+              <div className="project-number">
+                {project.number}{project.kind ? ` · ${project.kind}` : ""}
+              </div>
 
               <h3>{project.title}</h3>
 
@@ -262,18 +385,21 @@ function Projects() {
 
               <div className="card-footer">
                 <span className="card-hint">
-                  <Eye size={16} /> View details
+                  <Eye size={16} />{" "}
+                  {project.playground ? "Details and interactive demo" : "View details"}
                 </span>
 
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-link"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <FaGithub /> GitHub <ArrowUpRight size={16} />
-                </a>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="project-link"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <FaGithub /> GitHub <ArrowUpRight size={16} />
+                  </a>
+                )}
               </div>
 
             </div>
